@@ -1,0 +1,39 @@
+{
+  "name": "wd-agent",
+  "version": "1.0.0",
+  "description": "Universal AI Agent product based on OpenCode",
+  "private": true,
+  "workspaces": [
+    "backend",
+    "frontend",
+    "mcp-servers/*"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\" \"npm run dev:mcp\"",
+    "dev:backend": "cd backend && npm run dev",
+    "dev:frontend": "cd frontend && npm run dev",
+    "dev:mcp": "cd mcp-servers && npm run start",
+    "build": "npm run build:backend && npm run build:frontend",
+    "build:backend": "cd backend && npm run build",
+    "build:frontend": "cd frontend && npm run build",
+    "test": "npm run test:backend && npm run test:frontend",
+    "test:backend": "cd backend && npm test",
+    "test:frontend": "cd frontend && npm test"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  },
+  "keywords": [
+    "ai",
+    "agent",
+    "opencode",
+    "automation",
+    "data-analysis"
+  ],
+  "author": "Your Name",
+  "license": "MIT"
+}

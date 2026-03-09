@@ -1,0 +1,16 @@
+import { Request, Response, NextFunction } from 'express';
+
+export function errorHandler(
+  error: Error,
+  req: Request,
+  res: Response,
+  next: NextFunction
+) {
+  console.error('Error:', error);
+
+  res.status(500).json({
+    error: 'Internal server error',
+    message: process.env.NODE_ENV === 'development' ? error.message : 'An error occurred',
+    ...(process.env.NODE_ENV === 'development' && { stack: error.stack })
+  });
+}
